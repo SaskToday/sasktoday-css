@@ -24,13 +24,22 @@
   // sasktoday.ca pathname -> where to insert the widget.
   //   prepend: first item inside `selector`
   //   before:  directly above `selector`
+  // Community landing page (e.g. /yorkton-today): top of the left widget column.
+  var COMMUNITY_LANDING = { selector: '#body .widget-area-row > .widget-area-col.col-md-8', position: 'prepend' };
+  // Community news section page (e.g. /yorkton-today/yorkton-news): above the page title.
+  var COMMUNITY_NEWS = { selector: '#body > .row > section.col-md-8 > h1.body-title', position: 'before' };
+
   var SASKTODAY_PLACEMENTS = {
-    // Homepage: top of the left column, above "Latest".
+    // Homepage: top of the left column.
     '/': { selector: '.row.landing-two-col > section.col-md-8', position: 'prepend' },
-    // Yorkton Today: top of the left widget column, above "Yorkton News".
-    '/yorkton-today': { selector: '#body .widget-area-row > .widget-area-col.col-md-8', position: 'prepend' },
-    // Yorkton News section page: above the "Yorkton News" page title.
-    '/yorkton-today/yorkton-news': { selector: '#body > .row > section.col-md-8 > h1.body-title', position: 'before' }
+    '/yorkton-today': COMMUNITY_LANDING,
+    '/yorkton-today/yorkton-news': COMMUNITY_NEWS,
+    '/canora-today': COMMUNITY_LANDING,
+    '/canora-today/canora-news': COMMUNITY_NEWS,
+    '/preeceville-today': COMMUNITY_LANDING,
+    '/preeceville-today/preeceville-news': COMMUNITY_NEWS,
+    '/kamsack-today': COMMUNITY_LANDING,
+    '/kamsack-today/kamsack-news': COMMUNITY_NEWS
   };
 
   var WIDGET_ID = 'sc-enr-yorkton';
