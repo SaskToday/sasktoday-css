@@ -9,22 +9,29 @@
   // window (60s) so you're not making requests that just return a cached hit.
   var POLL_MS = 60000;
 
-  // This script loads sitewide via the CMS headers field, but it only ever
-  // mounts in two places:
-  //   1. Any page that has <div id="election-results"></div> somewhere in
-  //      its body (the widget replaces that div's contents in place).
-  //   2. The homepage, where there's no such div, so it inserts itself as
-  //      the first item in the left-hand content column, above "Latest".
+  // Where the widget mounts:
+  //   1. Any site, any page with <div id="election-results"></div> (the
+  //      widget replaces that div's contents in place). This is how other
+  //      sites (e.g. SoCast) use it.
+  //   2. sasktoday.ca only: the pages listed in SASKTODAY_PLACEMENTS, where
+  //      it inserts itself without needing the div.
   // Everywhere else, the script does nothing.
   var MOUNT_SELECTOR = '#election-results';
 
-  // Pathnames treated as "the homepage". Add more entries if the CMS serves
-  // the homepage at more than one path (e.g. an index.html alias).
-  var HOMEPAGE_PATHS = ['/'];
+  // Auto-placement only runs on these hostnames.
+  var SASKTODAY_HOST = /(^|\.)sasktoday\.ca$/;
 
-  // Left-hand content column on the homepage template (confirmed against
-  // staging: the column wrapping the "Latest" heading and article list).
-  var HOMEPAGE_COLUMN_SELECTOR = '.row.landing-two-col > section.col-md-8';
+  // sasktoday.ca pathname -> where to insert the widget.
+  //   prepend: first item inside `selector`
+  //   before:  directly above `selector`
+  var SASKTODAY_PLACEMENTS = {
+    // Homepage: top of the left column, above "Latest".
+    '/': { selector: '.row.landing-two-col > section.col-md-8', position: 'prepend' },
+    // Yorkton Today: top of the left widget column, above "Yorkton News".
+    '/yorkton-today': { selector: '#body .widget-area-row > .widget-area-col.col-md-8', position: 'prepend' },
+    // Yorkton News section page: above the "Yorkton News" page title.
+    '/yorkton-today/yorkton-news': { selector: '#body > .row > section.col-md-8 > h1.body-title', position: 'before' }
+  };
 
   var WIDGET_ID = 'sc-enr-yorkton';
 
@@ -116,8 +123,11 @@
     return wrap;
   }
 
-  function isHomepage() {
-    return HOMEPAGE_PATHS.indexOf(window.location.pathname) !== -1;
+  // Placement for this page on sasktoday.ca, or null.
+  function sasktodayPlacement() {
+    if (!SASKTODAY_HOST.test(window.location.hostname)) return null;
+    var path = window.location.pathname.replace(/\/+$/, '') || '/';
+    return SASKTODAY_PLACEMENTS[path] || null;
   }
 
   function mountInto(wrap, target) {
@@ -125,10 +135,14 @@
     target.appendChild(wrap);
   }
 
-  function mountFallback(wrap) {
-    var column = document.querySelector(HOMEPAGE_COLUMN_SELECTOR);
-    if (!column) return false;
-    column.insertBefore(wrap, column.firstChild);
+  function mountAt(wrap, placement) {
+    var el = document.querySelector(placement.selector);
+    if (!el) return false;
+    if (placement.position === 'before') {
+      el.parentNode.insertBefore(wrap, el);
+    } else {
+      el.insertBefore(wrap, el.firstChild);
+    }
     return true;
   }
 
@@ -194,12 +208,13 @@
     if (document.getElementById(WIDGET_ID)) return; // already mounted
 
     var target = document.querySelector(MOUNT_SELECTOR);
+    var placement = sasktodayPlacement();
     if (target) {
       mountInto(buildWidget(), target);
-    } else if (isHomepage()) {
-      if (!mountFallback(buildWidget())) return; // homepage column not found, do nothing
+    } else if (placement) {
+      if (!mountAt(buildWidget(), placement)) return; // layout element not found, do nothing
     } else {
-      return; // not the homepage and no mount point on this page, do nothing
+      return; // no mount point and not a sasktoday.ca placement page, do nothing
     }
 
     injectStyles();
