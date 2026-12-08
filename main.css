@@ -1105,7 +1105,7 @@ hr#details-shares {
         pointer-events: none
     }
 
-    /* Keep per-card :after horizontal between stacked stories. */
+    /* Stacked stories (plain wrapper, not .cards-N): horizontal rules. */
     .widget-cards .card:after {
         height: 1px;
         width: 100%;
@@ -1129,8 +1129,9 @@ hr#details-shares {
         content: none
     }
 
-    /* Side-by-side cards-2: :after is the between-card vertical rule. */
-    .widget-cards .cards-2 > .card:after {
+    /* Side-by-side .cards-2 / .cards-3 / …: vertical rules between cards. */
+    .widget-cards .cards > .card:after {
+        content: "";
         height: 100%;
         width: 1px;
         top: 0;
@@ -1139,12 +1140,12 @@ hr#details-shares {
         left: auto
     }
 
-    .widget-cards .cards-2 > .card {
+    .widget-cards .cards > .card {
         padding-bottom: 0
     }
 
-    .widget-cards .cards-2 > .card:not(:last-child)::after {
-        right: -10px
+    .widget-cards .cards > .card:last-child:after {
+        content: none
     }
 
 
