@@ -646,6 +646,26 @@ body {
     width: 150px
 }
 
+/* Thumb row stretches the text column to the image height; time then sits
+   lower than in stacked cards. Top-align so preview→time stays tight. */
+a.card-snippet,
+.card-snippet {
+    align-items: flex-start
+}
+
+.card-snippet-body {
+    align-self: flex-start;
+    vertical-align: top;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start
+}
+
+.card-snippet-body > .section-time,
+.card-snippet-body > .section-time.timeago {
+    margin-top: 0 !important
+}
+
 .card-img,
 .media-left-lg img,
 .section-table .section-td img {
