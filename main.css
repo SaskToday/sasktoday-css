@@ -1050,24 +1050,25 @@ hr#details-shares {
     container-type: inline-size
 }
 
-/* Align list/text card titles with .card-snippet-body .card-title (1.2em of .card's 14px = 16.8px). */
+/* Align list/text card titles with .card-snippet-body .card-title (1.2em of .card's 14px = 16.8px).
+   Use px, not em: list links are often <a class="mt-1"> and .mt-1 sets font-size:12px, so 1.2em → 14.4px. */
 @container (max-width:400px) {
     .card-title {
-        font-size: 1.2em;
+        font-size: 16.8px;
         color: #000
     }
 }
 
 @container (min-width:401px) and (max-width:992px) {
     .card-title {
-        font-size: 1.2em;
+        font-size: 16.8px;
         color: #000
     }
 }
 
 @container (min-width:992px) {
     .card-title {
-        font-size: 1.2em;
+        font-size: 16.8px;
         color: #000
     }
 }
