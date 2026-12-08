@@ -1575,9 +1575,11 @@ hr#details-shares {
     flex: 0 0 auto !important;
 }
 
+/* No preview deck in these cards (list widgets get title→time space from
+   .card-text). Small fixed gap so timeago isn't flush under the title. */
 .tariff-widget .cards > .card > .card-footer,
 .tariff-widget .cards > .card > .card-footer.card-text {
-    margin-top: 0 !important;
+    margin-top: 6px !important;
 }
 
 .top-stories-widget .cards > a.card {
@@ -1649,7 +1651,7 @@ hr#details-shares {
 .top-stories-widget .cards > a.card > .card-footer {
     grid-area: time;
     width: auto;
-    margin: 0;
+    margin: 6px 0 0;
     padding: 0;
     line-height: 1.2;
 }
