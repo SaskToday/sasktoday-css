@@ -834,21 +834,24 @@ a.card.card-block:last-child {
     padding-top: 0
 }
 
-/* In equal-height .cards rows, keep time-ago under the preview instead of
-   pinned to the bottom of the taller sibling card. Extra space falls below. */
-.cards > .card {
+/* Keep time-ago under the preview: equal-height .cards rows and lone
+   widget-cards (no .cards wrapper). Extra space falls below the footer. */
+.cards > .card,
+.widget-cards .card {
     display: flex;
     flex-direction: column
 }
 
-.cards > .card > .card-body {
+.cards > .card > .card-body,
+.widget-cards .card > .card-body {
     flex-grow: 0;
     /* Village .card-body padding-bottom opens a gap before .card-footer time-ago.
        List widgets keep preview+time in one flow, so match that tighter spacing. */
     padding-bottom: 0
 }
 
-.cards > .card > .card-footer {
+.cards > .card > .card-footer,
+.widget-cards .card > .card-footer {
     margin-top: 0;
     padding-top: 0
 }
