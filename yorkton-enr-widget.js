@@ -99,7 +99,7 @@
       '.' + WIDGET_ID + '__table td.enr-votes, .' + WIDGET_ID + '__table th:nth-child(3) { text-align: right; }',
       '.' + WIDGET_ID + '__table td.enr-pct, .' + WIDGET_ID + '__table th:nth-child(4) { text-align: right; }',
       '.' + WIDGET_ID + '__row--leader { font-weight: 700; background: #fff9e6; }',
-      '.' + WIDGET_ID + '__bar { display: inline-block; height: 6px; border-radius: 3px; margin-top: 4px; }',
+      '.' + WIDGET_ID + '__bar { display: inline-block; height: 6px; min-width: 3px; border-radius: 3px; margin-top: 4px; }',
       '.' + WIDGET_ID + '__empty { text-align: center; color: #888; padding: 16px; }',
       '.' + WIDGET_ID + '__footer {',
       '  padding: 8px 14px; font-size: 11px; color: #888; background: #fafafa;',
