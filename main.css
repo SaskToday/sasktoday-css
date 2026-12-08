@@ -1582,25 +1582,19 @@ hr#details-shares {
     margin-top: 3px !important;
 }
 
+/* Thumb is absolute so title→time stack in normal flow. The old
+   "thumb | title / . | time" grid sized row 1 to the 47px thumb, so
+   short titles (e.g. By-election Results) left a gap above timeago. */
 .top-stories-widget .cards > a.card {
-    display: grid !important;
-    grid-template-columns: 70px minmax(0, 1fr);
-    grid-template-areas:
-        "thumb title"
-        ". time";
-    column-gap: 10px;
-    row-gap: 0;
-    align-items: start;
-    /* Default align-content:stretch opens a gap between title and time
-       when sibling cards force a taller equal-height row. */
-    align-content: start;
+    display: block !important;
+    position: relative;
     border-radius: 0;
     background: none;
     background-color: transparent;
-    min-height: 0;
+    min-height: 47px;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
-    padding: 0;
+    padding: 0 0 0 80px;
     box-sizing: border-box;
     color: #222;
     text-decoration: none;
@@ -1615,7 +1609,9 @@ hr#details-shares {
 }
 
 .top-stories-widget .cards > a.card > img.card-img {
-    grid-area: thumb;
+    position: absolute;
+    left: 0;
+    top: 0;
     display: block;
     width: 70px !important;
     max-width: 70px !important;
@@ -1637,7 +1633,6 @@ hr#details-shares {
 }
 
 .top-stories-widget .cards > a.card > .card-body {
-    grid-area: title;
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -1649,7 +1644,6 @@ hr#details-shares {
 }
 
 .top-stories-widget .cards > a.card > .card-footer {
-    grid-area: time;
     width: auto;
     margin: 3px 0 0;
     padding: 0;
