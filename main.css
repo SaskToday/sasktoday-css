@@ -629,6 +629,11 @@ body {
     background-color: #f0f0f0
 }
 
+/* Shared rhythm: space from card content → rule and rule → next content. */
+:root {
+    --card-rule-gap: 15px
+}
+
 .cityname-links {
     font-weight: 375
 }
@@ -644,6 +649,26 @@ body {
 
 .card-snippet-left {
     width: 150px
+}
+
+/* Thumb row stretches the text column to the image height; time then sits
+   lower than in stacked cards. Top-align so preview→time stays tight. */
+a.card-snippet,
+.card-snippet {
+    align-items: flex-start
+}
+
+.card-snippet-body {
+    align-self: flex-start;
+    vertical-align: top;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start
+}
+
+.card-snippet-body > .section-time,
+.card-snippet-body > .section-time.timeago {
+    margin-top: 0 !important
 }
 
 .card-img,
@@ -665,6 +690,7 @@ body {
 .trending-now-section .card {
     border: none;
     position: relative;
+    container-type: inline-size;
 }
 
 .trending-now-section .cards > .card:not(:first-child)::before {
@@ -677,9 +703,11 @@ body {
     background-color: #e8e8e8;
 }
 
+/* Scale with card width: ~14px when 4-up is narrow, up to 16.8px when cards are wider / mobile. */
 .trending-now-section .section-title + div {
     color: #000;
     font-weight: 700;
+    font-size: clamp(14px, 7.5cqw, 16.8px);
     line-height: 1.2;
     letter-spacing: -.03em
 }
@@ -690,7 +718,7 @@ body {
 }
 
 .widget-area .section-cards>.card {
-    margin-bottom: 15px
+    margin-bottom: var(--card-rule-gap)
 }
 
 h1.title {
@@ -714,7 +742,7 @@ h1.body-title {
     margin-bottom: 5px !important;
     padding-bottom: 5px;
     padding-top: 5px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.10em !important;
     margin-top: 0 !important;
     color: #000
 }
@@ -740,9 +768,26 @@ h3 {
     font-size: 1.2em
 }
 
+/* Village .clamp-2 often reserves ~2 lines of height, so short decks leave a
+   gap before time-ago. Keep 2-line overflow clamp; drop fixed/min height. */
+.card-snippet-body .card-text.clamp,
+.card-snippet-body .card-text.clamp-2 {
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden
+}
+
+/* Village base also sizes these (often 80%); it can load later and win without !important. */
 .section-time,
+.section-time.timeago,
 .section-byline {
-    font-size: 80%
+    font-size: 11px !important
 }
 
 .section-time {
@@ -811,7 +856,7 @@ aside .card-list>li .card-title {
 
 .cards.cards-grid .card {
     border-radius: 0;
-    margin-bottom: 15px
+    margin-bottom: var(--card-rule-gap)
 }
 
 .cards.cards-grid>a {
@@ -829,8 +874,52 @@ a.card.card-block:last-child {
     padding-top: 0
 }
 
-.card-list>li {
-    padding: 10px 0
+/* Keep time-ago under the preview: equal-height .cards rows and lone
+   widget-cards (no .cards wrapper). Extra space falls below the footer. */
+.cards > .card,
+.widget-cards .card {
+    display: flex;
+    flex-direction: column
+}
+
+.cards > .card > .card-body,
+.widget-cards .card > .card-body {
+    flex-grow: 0;
+    /* Village .card-body padding-bottom opens a gap before .card-footer time-ago.
+       List widgets keep preview+time in one flow, so match that tighter spacing. */
+    padding-bottom: 0
+}
+
+.cards > .card > .card-footer,
+.cards > .card > .card-footer.card-text,
+.widget-cards .card > .card-footer,
+.widget-cards .card > .card-footer.card-text {
+    margin-top: 0;
+    /* Village .card-footer/.card-text padding (often 10px) stacked under time-ago
+       on top of --card-rule-gap; only the card padding-bottom should own that gap. */
+    padding: 0 !important
+}
+
+/* Optional byline/source above time-ago (bare div in .card-footer). */
+.cards > .card > .card-footer > div:not(.section-time),
+.widget-cards .card > .card-footer > div:not(.section-time) {
+    font-size: 12px;
+    margin-top: 15px;
+    line-height: 1.3
+}
+
+/* List rows own the rule gap via padding; don't also stack Village/Bootstrap
+   margins on the inner link/snippet (was 10px li + ~5px snippet ≈ 15px by accident). */
+.card-list > li {
+    /* Shorthand keeps left/right at 0 (Village may set horizontal padding). */
+    padding: var(--card-rule-gap) 0
+}
+
+.card-list > li > a.card-snippet,
+.card-list > li > a.ib.mt-1,
+.card-list .card-snippet {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important
 }
 
 .card-list>li .card-title {
@@ -843,7 +932,7 @@ a.card.card-block:last-child {
 }
 
 .card-list li:first-child:has(.card-snippet-left) {
-    padding-top: 10px !important
+    padding-top: var(--card-rule-gap) !important
 }
 
 .card .card-footer>a {
@@ -862,18 +951,24 @@ a.card.card-block:last-child {
 
 .widget-cards .card {
     border: 0;
-    margin-bottom: 0
+    margin-bottom: 0;
+    position: relative
 }
 
-@media(max-width: 679px) {
+/* Horizontal rules (<992): equal gap above and below the line.
+   Absolute :after sits on the padding edge, so padding-bottom = content→rule. */
+@media (max-width: 991px) {
     .widget-cards .card {
-        margin-bottom: 15px;
+        padding-bottom: var(--card-rule-gap);
+        margin-bottom: var(--card-rule-gap)
     }
 
-    /* The last card's margin collapses out of its wrapper and stacks on the next widget.
-       A lone story is not inside .cards; it is the only child of a plain div. */
+    /* Keep the last-card horizontal rule when col-md-6 widgets stack.
+       margin-bottom: 0 so we don't also add gap on top of the next list's
+       first-item padding-top (was ~30px under the rule). */
     .widget-cards .card:last-child {
-        margin-bottom: 0;
+        padding-bottom: var(--card-rule-gap);
+        margin-bottom: 0
     }
 }
 
@@ -946,8 +1041,7 @@ hr#details-shares {
 
 @media (min-width:992px) {
 
-    .widget-area-col .section-cards .card:after,
-    .widget-cards .card:after {
+    .widget-area-col .section-cards .card:after {
         content: "";
         height: 100%;
         width: 1px;
@@ -956,7 +1050,9 @@ hr#details-shares {
         top: 0
     }
 
-    .card-list>li:first-child {
+    /* Align first list story with adjacent widget-cards (flush top).
+       Gap after a previous widget comes from that widget's bottom margin. */
+    .card-list > li:first-child {
         padding-top: 0
     }
 
@@ -1006,13 +1102,59 @@ hr#details-shares {
         left: -1px
     }
 
-    .widget-cards .card:after {
-        right: -15px;
-        position: absolute
+    /* Continuous column rule on the widget (avoids gaps when cards stack). */
+    .widget-cards::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: calc(var(--card-rule-gap) * -1);
+        width: 1px;
+        background-color: #e8e8e8;
+        pointer-events: none
     }
 
-    .widget-cards .cards-2 .card:not(:last-child)::after {
+    /* Stacked stories (plain wrapper, not .cards-N): horizontal rules. */
+    .widget-cards .card:after {
+        height: 1px;
+        width: 100%;
+        top: auto;
+        bottom: 0;
+        right: 0;
+        left: 0
+    }
+
+    .widget-cards .card {
+        padding-bottom: var(--card-rule-gap);
+        margin-bottom: var(--card-rule-gap)
+    }
+
+    .widget-cards .card:last-child {
+        padding-bottom: 0;
+        margin-bottom: var(--card-rule-gap)
+    }
+
+    .widget-cards .card:last-child:after {
+        content: none
+    }
+
+    /* Side-by-side .cards-2 / .cards-3 / …: vertical rules between cards. */
+    .widget-cards .cards > .card:after {
+        content: "";
+        height: 100%;
+        width: 1px;
+        top: 0;
+        bottom: auto;
         right: -10px;
+        left: auto
+    }
+
+    .widget-cards .cards > .card {
+        padding-bottom: 0
+    }
+
+    .widget-cards .cards > .card:last-child:after {
+        content: none
     }
 
 
@@ -1032,10 +1174,6 @@ hr#details-shares {
     .widget-area-col.col-md-6 .card .card-list {
         border-top: 0
     }
-
-    .widget-cards .card {
-        margin-bottom: 15px
-    }
 }
 
 .title+.cards-grid {
@@ -1050,23 +1188,25 @@ hr#details-shares {
     container-type: inline-size
 }
 
+/* Align list/text card titles with .card-snippet-body .card-title (1.2em of .card's 14px = 16.8px).
+   Use px, not em: list links are often <a class="mt-1"> and .mt-1 sets font-size:12px, so 1.2em → 14.4px. */
 @container (max-width:400px) {
     .card-title {
-        font-size: 16px;
+        font-size: 16.8px;
         color: #000
     }
 }
 
 @container (min-width:401px) and (max-width:992px) {
     .card-title {
-        font-size: 1.25em;
+        font-size: 16.8px;
         color: #000
     }
 }
 
 @container (min-width:992px) {
     .card-title {
-        font-size: 16px;
+        font-size: 16.8px;
         color: #000
     }
 }
@@ -1077,10 +1217,6 @@ hr#details-shares {
 
 .media-body h2.media-heading {
     color: #000
-}
-
-.mt-1 {
-    font-size: 12px !important
 }
 
 .nav-breadcrumb {
@@ -1427,6 +1563,25 @@ hr#details-shares {
     display: none;
 }
 
+/* Equal-height .cards rows stretch each card. Keep timeago under the
+   title/preview; leave leftover height below the footer (not between). */
+.tariff-widget .cards > .card {
+    display: flex;
+    flex-direction: column;
+}
+
+.tariff-widget .cards > .card > .card-body {
+    /* Beat Village/Bootstrap .card-body { flex: 1 1 auto }. */
+    flex: 0 0 auto !important;
+}
+
+/* No preview deck in these cards (list widgets get title→time space from
+   .card-text). Small fixed gap so timeago isn't flush under the title. */
+.tariff-widget .cards > .card > .card-footer,
+.tariff-widget .cards > .card > .card-footer.card-text {
+    margin-top: 3px !important;
+}
+
 .top-stories-widget .cards > a.card {
     display: grid !important;
     grid-template-columns: 70px minmax(0, 1fr);
@@ -1436,6 +1591,9 @@ hr#details-shares {
     column-gap: 10px;
     row-gap: 0;
     align-items: start;
+    /* Default align-content:stretch opens a gap between title and time
+       when sibling cards force a taller equal-height row. */
+    align-content: start;
     border-radius: 0;
     background: none;
     background-color: transparent;
@@ -1493,8 +1651,8 @@ hr#details-shares {
 .top-stories-widget .cards > a.card > .card-footer {
     grid-area: time;
     width: auto;
-    margin: 0;
-    padding: 2px 0 0;
+    margin: 3px 0 0;
+    padding: 0;
     line-height: 1.2;
 }
 
@@ -1535,7 +1693,7 @@ hr#details-shares {
     font-size: 0.9em;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.10em !important;
     border-bottom: none;
     border-top: 1px solid #000;
     margin-top: 0 !important;
@@ -1598,6 +1756,7 @@ hr#details-shares {
 .tariff-widget .card-title.title,
 .top-stories-widget .card-title.title {
     font-size: 1em;
+    line-height: 1.1;
 }
  
 /* ===== Time ago badges ===== */
