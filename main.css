@@ -743,9 +743,11 @@ h3 {
     font-size: 1.2em
 }
 
+/* Village base also sizes these (often 80%); it can load later and win without !important. */
 .section-time,
+.section-time.timeago,
 .section-byline {
-    font-size: 11px
+    font-size: 11px !important
 }
 
 .section-time {
