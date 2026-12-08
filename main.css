@@ -742,7 +742,7 @@ h1.body-title {
     margin-bottom: 5px !important;
     padding-bottom: 5px;
     padding-top: 5px;
-    letter-spacing: 0.10em;
+    letter-spacing: 0.10em !important;
     margin-top: 0 !important;
     color: #000
 }
@@ -1671,7 +1671,7 @@ hr#details-shares {
     font-size: 0.9em;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.10em;
+    letter-spacing: 0.10em !important;
     border-bottom: none;
     border-top: 1px solid #000;
     margin-top: 0 !important;
