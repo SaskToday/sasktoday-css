@@ -891,9 +891,13 @@ a.card.card-block:last-child {
 }
 
 .cards > .card > .card-footer,
-.widget-cards .card > .card-footer {
+.cards > .card > .card-footer.card-text,
+.widget-cards .card > .card-footer,
+.widget-cards .card > .card-footer.card-text {
     margin-top: 0;
-    padding-top: 0
+    /* Village .card-footer/.card-text padding (often 10px) stacked under time-ago
+       on top of --card-rule-gap; only the card padding-bottom should own that gap. */
+    padding: 0 !important
 }
 
 /* List rows own the rule gap via padding; don't also stack Village/Bootstrap
