@@ -834,6 +834,21 @@ a.card.card-block:last-child {
     padding-top: 0
 }
 
+/* In equal-height .cards rows, keep time-ago under the preview instead of
+   pinned to the bottom of the taller sibling card. Extra space falls below. */
+.cards > .card {
+    display: flex;
+    flex-direction: column
+}
+
+.cards > .card > .card-body {
+    flex-grow: 0
+}
+
+.cards > .card > .card-footer {
+    margin-top: 0
+}
+
 .card-list>li {
     padding: 10px 0
 }
