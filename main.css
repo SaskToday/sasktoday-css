@@ -629,6 +629,11 @@ body {
     background-color: #f0f0f0
 }
 
+/* Shared rhythm: space from card content → rule and rule → next content. */
+:root {
+    --card-rule-gap: 15px
+}
+
 .cityname-links {
     font-weight: 375
 }
@@ -713,7 +718,7 @@ a.card-snippet,
 }
 
 .widget-area .section-cards>.card {
-    margin-bottom: 15px
+    margin-bottom: var(--card-rule-gap)
 }
 
 h1.title {
@@ -851,7 +856,7 @@ aside .card-list>li .card-title {
 
 .cards.cards-grid .card {
     border-radius: 0;
-    margin-bottom: 15px
+    margin-bottom: var(--card-rule-gap)
 }
 
 .cards.cards-grid>a {
@@ -891,8 +896,18 @@ a.card.card-block:last-child {
     padding-top: 0
 }
 
-.card-list>li {
-    padding: 10px 0
+/* List rows own the rule gap via padding; don't also stack Village/Bootstrap
+   margins on the inner link/snippet (was 10px li + ~5px snippet ≈ 15px by accident). */
+.card-list > li {
+    padding-top: var(--card-rule-gap);
+    padding-bottom: var(--card-rule-gap)
+}
+
+.card-list > li > a.card-snippet,
+.card-list > li > a.ib.mt-1,
+.card-list .card-snippet {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important
 }
 
 .card-list>li .card-title {
@@ -905,7 +920,7 @@ a.card.card-block:last-child {
 }
 
 .card-list li:first-child:has(.card-snippet-left) {
-    padding-top: 10px !important
+    padding-top: var(--card-rule-gap) !important
 }
 
 .card .card-footer>a {
@@ -924,18 +939,22 @@ a.card.card-block:last-child {
 
 .widget-cards .card {
     border: 0;
-    margin-bottom: 0
+    margin-bottom: 0;
+    position: relative
 }
 
-@media(max-width: 679px) {
+/* Horizontal rules (<992): equal gap above and below the line.
+   Absolute :after sits on the padding edge, so padding-bottom = content→rule. */
+@media (max-width: 991px) {
     .widget-cards .card {
-        margin-bottom: 15px;
+        padding-bottom: var(--card-rule-gap);
+        margin-bottom: var(--card-rule-gap)
     }
 
-    /* The last card's margin collapses out of its wrapper and stacks on the next widget.
-       A lone story is not inside .cards; it is the only child of a plain div. */
+    /* Last card margin collapses into the next widget; keep padding so the
+       rule still clears the time-ago by one gap. */
     .widget-cards .card:last-child {
-        margin-bottom: 0;
+        margin-bottom: 0
     }
 }
 
@@ -1069,8 +1088,10 @@ hr#details-shares {
     }
 
     .widget-cards .card:after {
-        right: -15px;
-        position: absolute
+        right: calc(var(--card-rule-gap) * -1);
+        position: absolute;
+        /* Vertical split: no bottom padding from the stacked-card rhythm. */
+        bottom: auto
     }
 
     .widget-cards .cards-2 .card:not(:last-child)::after {
@@ -1096,7 +1117,8 @@ hr#details-shares {
     }
 
     .widget-cards .card {
-        margin-bottom: 15px
+        padding-bottom: 0;
+        margin-bottom: var(--card-rule-gap)
     }
 }
 
