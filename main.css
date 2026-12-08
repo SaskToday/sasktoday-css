@@ -1660,7 +1660,7 @@ hr#details-shares {
 .top-stories-widget .cards {
     --card-gap: 20px;
     margin-top: 15px !important;
-    margin-bottom: 0 !important;
+    margin-bottom: 15px !important;
 }
 
 .tariff-widget .card:not(:first-child)::before,
