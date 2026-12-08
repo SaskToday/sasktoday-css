@@ -1031,8 +1031,7 @@ hr#details-shares {
 
 @media (min-width:992px) {
 
-    .widget-area-col .section-cards .card:after,
-    .widget-cards .card:after {
+    .widget-area-col .section-cards .card:after {
         content: "";
         height: 100%;
         width: 1px;
@@ -1091,15 +1090,53 @@ hr#details-shares {
         left: -1px
     }
 
-    .widget-cards .card:after {
-        right: calc(var(--card-rule-gap) * -1);
+    /* Continuous column rule on the widget (avoids gaps when cards stack). */
+    .widget-cards::after {
+        content: "";
         position: absolute;
-        /* Vertical split: no bottom padding from the stacked-card rhythm. */
-        bottom: auto
+        top: 0;
+        bottom: 0;
+        right: calc(var(--card-rule-gap) * -1);
+        width: 1px;
+        background-color: #e8e8e8;
+        pointer-events: none
     }
 
-    .widget-cards .cards-2 .card:not(:last-child)::after {
+    /* Keep per-card :after horizontal between stacked stories. */
+    .widget-cards .card:after {
+        height: 1px;
+        width: 100%;
+        top: auto;
+        bottom: 0;
+        right: 0;
+        left: 0
+    }
+
+    .widget-cards .card {
+        padding-bottom: var(--card-rule-gap);
+        margin-bottom: var(--card-rule-gap)
+    }
+
+    .widget-cards .card:last-child {
+        margin-bottom: 0
+    }
+
+    /* Side-by-side cards-2: :after is the between-card vertical rule. */
+    .widget-cards .cards-2 > .card:after {
+        height: 100%;
+        width: 1px;
+        top: 0;
+        bottom: auto;
         right: -10px;
+        left: auto
+    }
+
+    .widget-cards .cards-2 > .card {
+        padding-bottom: 0
+    }
+
+    .widget-cards .cards-2 > .card:not(:last-child)::after {
+        right: -10px
     }
 
 
@@ -1118,11 +1155,6 @@ hr#details-shares {
 
     .widget-area-col.col-md-6 .card .card-list {
         border-top: 0
-    }
-
-    .widget-cards .card {
-        padding-bottom: 0;
-        margin-bottom: var(--card-rule-gap)
     }
 }
 
