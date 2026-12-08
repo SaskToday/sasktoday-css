@@ -665,6 +665,7 @@ body {
 .trending-now-section .card {
     border: none;
     position: relative;
+    container-type: inline-size;
 }
 
 .trending-now-section .cards > .card:not(:first-child)::before {
@@ -677,9 +678,11 @@ body {
     background-color: #e8e8e8;
 }
 
+/* Scale with card width: ~14px when 4-up is narrow, up to 16.8px when cards are wider / mobile. */
 .trending-now-section .section-title + div {
     color: #000;
     font-weight: 700;
+    font-size: clamp(14px, 7.5cqw, 16.8px);
     line-height: 1.2;
     letter-spacing: -.03em
 }
