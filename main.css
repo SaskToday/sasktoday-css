@@ -1754,6 +1754,7 @@ hr#details-shares {
 .tariff-widget .card-title.title,
 .top-stories-widget .card-title.title {
     font-size: 1em;
+    line-height: 1.1;
 }
  
 /* ===== Time ago badges ===== */
