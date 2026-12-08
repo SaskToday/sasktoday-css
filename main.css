@@ -743,6 +743,21 @@ h3 {
     font-size: 1.2em
 }
 
+/* Village .clamp-2 often reserves ~2 lines of height, so short decks leave a
+   gap before time-ago. Keep 2-line overflow clamp; drop fixed/min height. */
+.card-snippet-body .card-text.clamp,
+.card-snippet-body .card-text.clamp-2 {
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden
+}
+
 /* Village base also sizes these (often 80%); it can load later and win without !important. */
 .section-time,
 .section-time.timeago,
