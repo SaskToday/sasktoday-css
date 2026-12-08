@@ -955,10 +955,14 @@ a.card.card-block:last-child {
         margin-bottom: var(--card-rule-gap)
     }
 
-    /* Last card margin collapses into the next widget; keep padding so the
-       rule still clears the time-ago by one gap. */
+    /* No trailing rule after the last story; keep one gap before the next widget. */
     .widget-cards .card:last-child {
-        margin-bottom: 0
+        padding-bottom: 0;
+        margin-bottom: var(--card-rule-gap)
+    }
+
+    .widget-cards .card:last-child:after {
+        content: none
     }
 }
 
@@ -1040,9 +1044,8 @@ hr#details-shares {
         top: 0
     }
 
-    .card-list>li:first-child {
-        padding-top: 0
-    }
+    /* First-item top gap stays --card-rule-gap unless a section title
+       already provides spacing (.title+.section-cards …). */
 
     section.col-md-8 {
         padding-right: 15px
@@ -1118,7 +1121,12 @@ hr#details-shares {
     }
 
     .widget-cards .card:last-child {
-        margin-bottom: 0
+        padding-bottom: 0;
+        margin-bottom: var(--card-rule-gap)
+    }
+
+    .widget-cards .card:last-child:after {
+        content: none
     }
 
     /* Side-by-side cards-2: :after is the between-card vertical rule. */
