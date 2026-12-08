@@ -955,11 +955,12 @@ a.card.card-block:last-child {
         margin-bottom: var(--card-rule-gap)
     }
 
-    /* Keep the last-card horizontal rule on mobile — col-md-6 widgets stack, so
-       this is the divider before the next column's widget. */
+    /* Keep the last-card horizontal rule when col-md-6 widgets stack.
+       margin-bottom: 0 so we don't also add gap on top of the next list's
+       first-item padding-top (was ~30px under the rule). */
     .widget-cards .card:last-child {
         padding-bottom: var(--card-rule-gap);
-        margin-bottom: var(--card-rule-gap)
+        margin-bottom: 0
     }
 }
 
