@@ -1044,8 +1044,11 @@ hr#details-shares {
         top: 0
     }
 
-    /* First-item top gap stays --card-rule-gap unless a section title
-       already provides spacing (.title+.section-cards …). */
+    /* Align first list story with adjacent widget-cards (flush top).
+       Gap after a previous widget comes from that widget's bottom margin. */
+    .card-list > li:first-child {
+        padding-top: 0
+    }
 
     section.col-md-8 {
         padding-right: 15px
