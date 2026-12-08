@@ -900,6 +900,14 @@ a.card.card-block:last-child {
     padding: 0 !important
 }
 
+/* Optional byline/source above time-ago (bare div in .card-footer). */
+.cards > .card > .card-footer > div:not(.section-time),
+.widget-cards .card > .card-footer > div:not(.section-time) {
+    font-size: 12px;
+    margin-top: 10px;
+    line-height: 1.3
+}
+
 /* List rows own the rule gap via padding; don't also stack Village/Bootstrap
    margins on the inner link/snippet (was 10px li + ~5px snippet ≈ 15px by accident). */
 .card-list > li {
