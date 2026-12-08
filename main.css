@@ -904,7 +904,7 @@ a.card.card-block:last-child {
 .cards > .card > .card-footer > div:not(.section-time),
 .widget-cards .card > .card-footer > div:not(.section-time) {
     font-size: 12px;
-    margin-top: 10px;
+    margin-top: 15px;
     line-height: 1.3
 }
 
