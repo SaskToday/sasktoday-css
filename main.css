@@ -903,8 +903,8 @@ a.card.card-block:last-child {
 /* List rows own the rule gap via padding; don't also stack Village/Bootstrap
    margins on the inner link/snippet (was 10px li + ~5px snippet ≈ 15px by accident). */
 .card-list > li {
-    padding-top: var(--card-rule-gap);
-    padding-bottom: var(--card-rule-gap)
+    /* Shorthand keeps left/right at 0 (Village may set horizontal padding). */
+    padding: var(--card-rule-gap) 0
 }
 
 .card-list > li > a.card-snippet,
