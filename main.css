@@ -734,7 +734,7 @@ h1.title {
 #details-widgets > h2.title,
 #details-widgets .share-mailing > h2.title,
 h1.body-title {
-    font-size: 0.9em;
+    font-size: 1em;
     font-weight: 700;
     text-transform: uppercase;
     border-bottom: none;
@@ -1685,7 +1685,7 @@ hr#details-shares {
 .top-stories-widget > .title {
     display: block;
     position: relative;
-    font-size: 0.9em;
+    font-size: 1em;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.10em !important;
