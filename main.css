@@ -734,7 +734,8 @@ h1.title {
 #details-widgets > h2.title,
 #details-widgets .share-mailing > h2.title,
 h1.body-title {
-    font-size: 1em;
+    /* Village theme h2.title often loads later; match letter-spacing. */
+    font-size: 1em !important;
     font-weight: 700;
     text-transform: uppercase;
     border-bottom: none;
@@ -1545,7 +1546,7 @@ hr#details-shares {
 .top-stories-widget.widget-injected > .title,
 .tariff-widget.widget-inject > .title,
 .top-stories-widget.widget-inject > .title {
-    font-size: 0.6em;
+    font-size: 0.6em !important;
     border-top: none;
     border-bottom: none;
 }
@@ -1685,7 +1686,7 @@ hr#details-shares {
 .top-stories-widget > .title {
     display: block;
     position: relative;
-    font-size: 1em;
+    font-size: 1em !important;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.10em !important;
