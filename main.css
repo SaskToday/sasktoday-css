@@ -703,18 +703,29 @@ a.card-snippet,
     background-color: #e8e8e8;
 }
 
-/* Scale with card width: ~14px when 4-up is narrow, up to 16.8px when cards are wider / mobile. */
+/* Two steps off the card width (the card is the container): 14px below 140px, 16.8px at 140px and up. */
 .trending-now-section .section-title + div {
     color: #000;
     font-weight: 700;
-    font-size: clamp(14px, 7.5cqw, 16.8px);
+    font-size: 14px;
     line-height: 1.2;
     letter-spacing: -.03em
 }
 
 .trending-now-section .section-title {
     font-weight: 700;
+    font-size: 100%;
     color: #004511
+}
+
+@container (min-width: 140px) {
+    .trending-now-section .section-title + div {
+        font-size: 16.8px
+    }
+
+    .trending-now-section .section-title {
+        font-size: 120%
+    }
 }
 
 .widget-area .section-cards>.card {
