@@ -978,19 +978,19 @@ a.card.card-block:last-child {
    vertical between-card rules only start at 992px. In this band each card
    was still drawing its own bottom rule, and last-child margin-bottom: 0
    put those rules at different heights. One vertical rule in the gap, one
-   full-width rule under the row. Card padding keeps the rule off the text
-   and lets the vertical rule meet it. */
+   full-width rule under the row. The gap lives on .cards, not the cards,
+   so the vertical rule stops short of the line and the next card. */
 @media (min-width: 680px) and (max-width: 991px) {
     .widget-cards .cards {
         align-items: stretch;
         border-bottom: 1px solid #e8e8e8;
-        padding-bottom: 0;
-        margin-bottom: 0
+        padding-bottom: var(--card-rule-gap);
+        margin-bottom: var(--card-rule-gap)
     }
 
     .widget-cards .cards > .card,
     .widget-cards .cards > .card:last-child {
-        padding-bottom: var(--card-rule-gap);
+        padding-bottom: 0;
         margin-bottom: 0
     }
 
