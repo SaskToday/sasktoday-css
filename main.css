@@ -643,7 +643,7 @@ body {
 }
 
 .card-snippet-left img {
-    border-radius: 0;
+    border-radius: 0 !important;
     width: 145px
 }
 
@@ -674,7 +674,7 @@ a.card-snippet,
 .card-img,
 .media-left-lg img,
 .section-table .section-td img {
-    border-radius: 0
+    border-radius: 0 !important
 }
 
 #body {
@@ -830,7 +830,7 @@ h3 {
 
 aside .card-list>li .card-title {
     font-weight: 400 !important;
-    font-size: 14px;
+    font-size: 14px !important;
     letter-spacing: inherit
 }
 
@@ -923,7 +923,7 @@ a.card.card-block:last-child {
 }
 
 .card-list>li .card-title {
-    font-weight: 700;
+    font-weight: 700 !important;
     letter-spacing: -.03em
 }
 
@@ -1188,6 +1188,11 @@ hr#details-shares {
     container-type: inline-size
 }
 
+/* CMS head locks the Village .mt-1 utility at 12px. Without !important a later sheet can resize it. */
+.mt-1 {
+    font-size: 12px !important
+}
+
 /* Align list/text card titles with .card-snippet-body .card-title (1.2em of .card's 14px = 16.8px).
    Use px, not em: list links are often <a class="mt-1"> and .mt-1 sets font-size:12px, so 1.2em → 14.4px. */
 @container (max-width:400px) {
@@ -1211,8 +1216,9 @@ hr#details-shares {
     }
 }
 
+/* !important beats .card h2/#333 (specificity 0,1,1). The CMS head used the same lock. */
 .card-title {
-    color: #000
+    color: #000 !important
 }
 
 .media-body h2.media-heading {
