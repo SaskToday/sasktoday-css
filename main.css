@@ -956,7 +956,9 @@ a.card.card-block:last-child {
 }
 
 /* Horizontal rules (<992): equal gap above and below the line.
-   Absolute :after sits on the padding edge, so padding-bottom = content→rule. */
+   Absolute :after sits on the padding edge, so padding-bottom = content→rule.
+   Side-by-side .cards rows start at 680px (below), so this stacked treatment
+   is what single-column cards still use under that. */
 @media (max-width: 991px) {
     .widget-cards .card {
         padding-bottom: var(--card-rule-gap);
@@ -969,6 +971,41 @@ a.card.card-block:last-child {
     .widget-cards .card:last-child {
         padding-bottom: var(--card-rule-gap);
         margin-bottom: 0
+    }
+}
+
+/* Village lays .cards-2 / .cards-3 side by side from 680px, but the
+   vertical between-card rules only start at 992px. In this band each card
+   was still drawing its own bottom rule, and last-child margin-bottom: 0
+   put those rules at different heights. One vertical rule in the gap, one
+   full-width rule under the row. Card padding keeps the rule off the text
+   and lets the vertical rule meet it. */
+@media (min-width: 680px) and (max-width: 991px) {
+    .widget-cards .cards {
+        align-items: stretch;
+        border-bottom: 1px solid #e8e8e8;
+        padding-bottom: 0;
+        margin-bottom: 0
+    }
+
+    .widget-cards .cards > .card,
+    .widget-cards .cards > .card:last-child {
+        padding-bottom: var(--card-rule-gap);
+        margin-bottom: 0
+    }
+
+    .widget-cards .cards > .card:after {
+        content: "";
+        height: 100%;
+        width: 1px;
+        top: 0;
+        bottom: auto;
+        right: -10px;
+        left: auto
+    }
+
+    .widget-cards .cards > .card:last-child:after {
+        content: none
     }
 }
 
