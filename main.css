@@ -1713,8 +1713,8 @@ hr#details-shares {
 .tariff-widget .cards,
 .top-stories-widget .cards {
     --card-gap: 20px;
-    margin-top: 15px !important;
-    margin-bottom: 15px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
 }
 
 .tariff-widget .card:not(:first-child)::before,
@@ -1832,14 +1832,6 @@ hr#details-shares {
     }
 }
  
-.tariff-widget .card-title.title {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
 .top-stories-widget .card-title.title {
     display: -webkit-box;
     -webkit-line-clamp: 4;
