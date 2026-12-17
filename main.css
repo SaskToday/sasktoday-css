@@ -1916,6 +1916,7 @@ html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
 html.ph-sasktoday-styling .tariff-widget > .title,
 html.ph-sasktoday-styling .top-stories-widget > .title {
     font-size: 12px;
+    padding-bottom: 10px;
 }
 
 @container section (min-width: 540px) {
