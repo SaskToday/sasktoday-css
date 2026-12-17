@@ -2075,6 +2075,31 @@ html.ph-sasktoday-styling .trending-now-section .section-time.timeago {
         content: none;
     }
 
+    /* .cards-2 / .cards-3 sit side by side. The stacked rule above would
+       draw a horizontal line under every card but the last. */
+    html.ph-sasktoday-styling .widget-cards .cards > .card,
+    html.ph-sasktoday-styling .widget-cards .cards > .card:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+
+    html.ph-sasktoday-styling .widget-cards .cards > .card:after {
+        content: "";
+        position: absolute;
+        display: block;
+        height: 100%;
+        width: 1px;
+        top: 0;
+        bottom: auto;
+        right: -10px;
+        left: auto;
+        background-color: #e8e8e8;
+    }
+
+    html.ph-sasktoday-styling .widget-cards .cards > .card:last-child:after {
+        content: none;
+    }
+
     html.ph-sasktoday-styling .widget-cards::after,
     html.ph-sasktoday-styling .widget-area-col .section-cards .card:after {
         content: none;
