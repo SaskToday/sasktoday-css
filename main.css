@@ -1808,11 +1808,6 @@ hr#details-shares {
     line-height: 1.1;
 }
  
-/* ===== Time ago badges ===== */
-.top-stories-widget .section-time.timeago {
-    color: #7a0000;
-}
- 
 @keyframes pulse-fade {
     0% {
         transform: scale(0.33);
