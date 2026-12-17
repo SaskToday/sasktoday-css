@@ -1886,10 +1886,16 @@ html.ph-sasktoday-styling {
     --card-rule-gap: 20px;
 }
 
-/* Thumbs/.section-cards already end with a "More …" footer. The shared
-   card-rule-gap under .card left empty space after that link. */
+/* Thumbs/.section-cards already end with a "More …" footer. Drop the
+   shared card-rule-gap under .card. When the next widget is .mt-0, that
+   zeroed the Village .widget+.widget 30px gap — put it back on the next
+   sibling so sections still separate. */
 html.ph-sasktoday-styling .widget-area .section-cards > .card {
     margin-bottom: 0;
+}
+
+html.ph-sasktoday-styling .widget:has(.section-cards) + .widget.mt-0 {
+    margin-top: 30px !important;
 }
 
 html.ph-sasktoday-styling .widget-cards .card-body,
