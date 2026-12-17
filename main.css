@@ -1401,6 +1401,17 @@ hr#details-shares {
     margin-top: 0
 }
 
+/* Opt-in: restore the 30px .widget+.widget gap when the previous sibling
+   has a Village hidden-* class (those rules zero margin-top). Add
+   st-gap-top on the following widget in Village admin. */
+.widget.st-gap-top,
+.widget.hidden-md + .widget.st-gap-top,
+.widget.hidden-sm + .widget.st-gap-top,
+.widget.hidden-xs + .widget.st-gap-top,
+.widget.hidden-xxs + .widget.st-gap-top {
+    margin-top: 30px !important;
+}
+
 @media (min-width:580px) {
     .tablist-item-4 {
         width: calc(25% - 23px) !important;
