@@ -1886,6 +1886,12 @@ html.ph-sasktoday-styling {
     --card-rule-gap: 20px;
 }
 
+/* Thumbs/.section-cards already end with a "More …" footer. The shared
+   card-rule-gap under .card left empty space after that link. */
+html.ph-sasktoday-styling .widget-area .section-cards > .card {
+    margin-bottom: 0;
+}
+
 html.ph-sasktoday-styling .widget-cards .card-body,
 html.ph-sasktoday-styling .card-snippet-body,
 html.ph-sasktoday-styling .card-list,
