@@ -1896,6 +1896,89 @@ html.ph-sasktoday-styling .tariff-widget .card-body {
     container-name: story;
 }
 
+/* Section headings (h2.title, "Featured"). Mobile column is the 331px
+   step, where these are 13px — about the current 0.9em. Wider steps stay
+   near two-thirds of the story title at the same width: 11, 12, 13, 15, 17. */
+html.ph-sasktoday-styling .widget:has(> h2.title),
+html.ph-sasktoday-styling .widget:has(> .title),
+html.ph-sasktoday-styling .widget-area-col:has(> h2.title),
+html.ph-sasktoday-styling .details-related:has(> h2.title),
+html.ph-sasktoday-styling #details-widgets:has(> h2.title),
+html.ph-sasktoday-styling .share-mailing:has(> h2.title) {
+    container-type: inline-size;
+    container-name: section;
+}
+
+html.ph-sasktoday-styling .widget > h2.title,
+html.ph-sasktoday-styling .widget-area-col > h2.title,
+html.ph-sasktoday-styling .details-related > h2.title,
+html.ph-sasktoday-styling #details-widgets > h2.title,
+html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
+html.ph-sasktoday-styling .tariff-widget > .title,
+html.ph-sasktoday-styling .top-stories-widget > .title {
+    font-size: 13px;
+}
+
+@container section (max-width: 149px) {
+    html.ph-sasktoday-styling .widget > h2.title,
+    html.ph-sasktoday-styling .widget-area-col > h2.title,
+    html.ph-sasktoday-styling .details-related > h2.title,
+    html.ph-sasktoday-styling #details-widgets > h2.title,
+    html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
+    html.ph-sasktoday-styling .tariff-widget > .title,
+    html.ph-sasktoday-styling .top-stories-widget > .title {
+        font-size: 11px;
+    }
+}
+
+@container section (min-width: 150px) {
+    html.ph-sasktoday-styling .widget > h2.title,
+    html.ph-sasktoday-styling .widget-area-col > h2.title,
+    html.ph-sasktoday-styling .details-related > h2.title,
+    html.ph-sasktoday-styling #details-widgets > h2.title,
+    html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
+    html.ph-sasktoday-styling .tariff-widget > .title,
+    html.ph-sasktoday-styling .top-stories-widget > .title {
+        font-size: 12px;
+    }
+}
+
+@container section (min-width: 331px) {
+    html.ph-sasktoday-styling .widget > h2.title,
+    html.ph-sasktoday-styling .widget-area-col > h2.title,
+    html.ph-sasktoday-styling .details-related > h2.title,
+    html.ph-sasktoday-styling #details-widgets > h2.title,
+    html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
+    html.ph-sasktoday-styling .tariff-widget > .title,
+    html.ph-sasktoday-styling .top-stories-widget > .title {
+        font-size: 13px;
+    }
+}
+
+@container section (min-width: 540px) {
+    html.ph-sasktoday-styling .widget > h2.title,
+    html.ph-sasktoday-styling .widget-area-col > h2.title,
+    html.ph-sasktoday-styling .details-related > h2.title,
+    html.ph-sasktoday-styling #details-widgets > h2.title,
+    html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
+    html.ph-sasktoday-styling .tariff-widget > .title,
+    html.ph-sasktoday-styling .top-stories-widget > .title {
+        font-size: 15px;
+    }
+}
+
+@container section (min-width: 680px) {
+    html.ph-sasktoday-styling .widget > h2.title,
+    html.ph-sasktoday-styling .widget-area-col > h2.title,
+    html.ph-sasktoday-styling .details-related > h2.title,
+    html.ph-sasktoday-styling #details-widgets > h2.title,
+    html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
+    html.ph-sasktoday-styling .tariff-widget > .title,
+    html.ph-sasktoday-styling .top-stories-widget > .title {
+        font-size: 17px;
+    }
+}
+
 html.ph-sasktoday-styling .widget-cards .card-title,
 html.ph-sasktoday-styling .card-snippet-body .card-title,
 html.ph-sasktoday-styling .card-list > li > a .card-title,
