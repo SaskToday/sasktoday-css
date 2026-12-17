@@ -634,7 +634,7 @@ body {
 
 /* Shared rhythm: space from card content → rule and rule → next content. */
 :root {
-    --card-rule-gap: 15px
+    --card-rule-gap: 20px
 }
 
 .cityname-links {
@@ -1883,55 +1883,51 @@ hr#details-shares {
 
 /* End Tariff and Top Stories widgets */
 
-/* SportsCage feature-flag test (html.ph-sasktoday-styling).
-   PostHog flag sportscage-sasktoday-styling adds that class and loads this
-   sheet. These rules stay off the regular SaskToday site. */
-html.ph-sasktoday-styling {
-    --card-rule-gap: 20px;
-}
+/* Former feature-flag styles (promoted from the PostHog styling test).
+   --card-rule-gap is set on :root above. */
 
 /* Thumbs/.section-cards already end with a "More …" footer. Drop the
    shared card-rule-gap under .card. When the next widget is .mt-0, that
    zeroed the Village .widget+.widget 30px gap — put it back on the next
    sibling so sections still separate. */
-html.ph-sasktoday-styling .widget-area .section-cards > .card {
+.widget-area .section-cards > .card {
     margin-bottom: 0;
 }
 
-html.ph-sasktoday-styling .widget:has(.section-cards) + .widget.mt-0 {
+.widget:has(.section-cards) + .widget.mt-0 {
     margin-top: 30px !important;
 }
 
-html.ph-sasktoday-styling .widget-cards .card-body,
-html.ph-sasktoday-styling .card-snippet-body,
-html.ph-sasktoday-styling .card-list,
-html.ph-sasktoday-styling .trending-now-section .card,
-html.ph-sasktoday-styling .top-stories-widget .card-body,
-html.ph-sasktoday-styling .tariff-widget .card-body,
-html.ph-sasktoday-styling .card .poll {
+.widget-cards .card-body,
+.card-snippet-body,
+.card-list,
+.trending-now-section .card,
+.top-stories-widget .card-body,
+.tariff-widget .card-body,
+.card .poll {
     container-type: inline-size;
     container-name: story;
 }
 
 /* Section headings (h2.title, "Featured"). The floor is 13px, including on
    desktop. Below 992px a wider section steps to 15px at 540px (cap). */
-html.ph-sasktoday-styling .widget:has(> h2.title),
-html.ph-sasktoday-styling .widget:has(> .title),
-html.ph-sasktoday-styling .widget-area-col:has(> h2.title),
-html.ph-sasktoday-styling .details-related:has(> h2.title),
-html.ph-sasktoday-styling #details-widgets:has(> h2.title),
-html.ph-sasktoday-styling .share-mailing:has(> h2.title) {
+.widget:has(> h2.title),
+.widget:has(> .title),
+.widget-area-col:has(> h2.title),
+.details-related:has(> h2.title),
+#details-widgets:has(> h2.title),
+.share-mailing:has(> h2.title) {
     container-type: inline-size;
     container-name: section;
 }
 
-html.ph-sasktoday-styling .widget > h2.title,
-html.ph-sasktoday-styling .widget-area-col > h2.title,
-html.ph-sasktoday-styling .details-related > h2.title,
-html.ph-sasktoday-styling #details-widgets > h2.title,
-html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
-html.ph-sasktoday-styling .tariff-widget > .title,
-html.ph-sasktoday-styling .top-stories-widget > .title {
+.widget > h2.title,
+.widget-area-col > h2.title,
+.details-related > h2.title,
+#details-widgets > h2.title,
+#details-widgets .share-mailing > h2.title,
+.tariff-widget > .title,
+.top-stories-widget > .title {
     font-size: 13px;
     padding-bottom: 15px;
     letter-spacing: 0.2em !important;
@@ -1939,211 +1935,211 @@ html.ph-sasktoday-styling .top-stories-widget > .title {
 
 @media (max-width: 991px) {
     @container section (min-width: 540px) {
-        html.ph-sasktoday-styling .widget > h2.title,
-        html.ph-sasktoday-styling .widget-area-col > h2.title,
-        html.ph-sasktoday-styling .details-related > h2.title,
-        html.ph-sasktoday-styling #details-widgets > h2.title,
-        html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
-        html.ph-sasktoday-styling .tariff-widget > .title,
-        html.ph-sasktoday-styling .top-stories-widget > .title {
+        .widget > h2.title,
+        .widget-area-col > h2.title,
+        .details-related > h2.title,
+        #details-widgets > h2.title,
+        #details-widgets .share-mailing > h2.title,
+        .tariff-widget > .title,
+        .top-stories-widget > .title {
             font-size: 15px;
         }
     }
 }
 
 @media (min-width: 992px) {
-    html.ph-sasktoday-styling .widget > h2.title,
-    html.ph-sasktoday-styling .widget-area-col > h2.title,
-    html.ph-sasktoday-styling .details-related > h2.title,
-    html.ph-sasktoday-styling #details-widgets > h2.title,
-    html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
-    html.ph-sasktoday-styling .tariff-widget > .title,
-    html.ph-sasktoday-styling .top-stories-widget > .title {
+    .widget > h2.title,
+    .widget-area-col > h2.title,
+    .details-related > h2.title,
+    #details-widgets > h2.title,
+    #details-widgets .share-mailing > h2.title,
+    .tariff-widget > .title,
+    .top-stories-widget > .title {
         font-size: 13px;
     }
 }
 
-html.ph-sasktoday-styling .widget-cards .card-title,
-html.ph-sasktoday-styling .card-snippet-body .card-title,
-html.ph-sasktoday-styling .card-list > li > a .card-title,
-html.ph-sasktoday-styling .trending-now-section .section-title + div,
-html.ph-sasktoday-styling .top-stories-widget .card-title.title,
-html.ph-sasktoday-styling .tariff-widget .card-title.title,
-html.ph-sasktoday-styling .poll legend {
+.widget-cards .card-title,
+.card-snippet-body .card-title,
+.card-list > li > a .card-title,
+.trending-now-section .section-title + div,
+.top-stories-widget .card-title.title,
+.tariff-widget .card-title.title,
+.poll legend {
     line-height: 1.3;
 }
 
-html.ph-sasktoday-styling .poll legend {
+.poll legend {
     font-weight: 700;
 }
 
 /* Preview/deck text under story titles. Leave .mt-1 for font-size only,
    except the bare deck div Village puts in .widget-cards .card-body. */
-html.ph-sasktoday-styling .card-snippet-body .card-text,
-html.ph-sasktoday-styling .card-list .card-text,
-html.ph-sasktoday-styling .widget-cards .card-body > div.mt-1 {
+.card-snippet-body .card-text,
+.card-list .card-text,
+.widget-cards .card-body > div.mt-1 {
     line-height: 1.6;
 }
 
-html.ph-sasktoday-styling .cards > .card > .card-footer,
-html.ph-sasktoday-styling .cards > .card > .card-footer.card-text,
-html.ph-sasktoday-styling .widget-cards .card > .card-footer,
-html.ph-sasktoday-styling .widget-cards .card > .card-footer.card-text,
-html.ph-sasktoday-styling .tariff-widget .cards > .card > .card-footer,
-html.ph-sasktoday-styling .tariff-widget .cards > .card > .card-footer.card-text,
-html.ph-sasktoday-styling .top-stories-widget .cards > a.card > .card-footer,
-html.ph-sasktoday-styling .top-stories-widget .cards > a.card > .card-footer.card-text {
+.cards > .card > .card-footer,
+.cards > .card > .card-footer.card-text,
+.widget-cards .card > .card-footer,
+.widget-cards .card > .card-footer.card-text,
+.tariff-widget .cards > .card > .card-footer,
+.tariff-widget .cards > .card > .card-footer.card-text,
+.top-stories-widget .cards > a.card > .card-footer,
+.top-stories-widget .cards > a.card > .card-footer.card-text {
     margin-top: 5px !important;
 }
 
-html.ph-sasktoday-styling .card-footer > .section-time.timeago {
+.card-footer > .section-time.timeago {
     display: block;
     margin-top: 0 !important;
 }
 
-html.ph-sasktoday-styling .card-snippet-body > .section-time.timeago,
-html.ph-sasktoday-styling .card-list > li .section-time.timeago,
-html.ph-sasktoday-styling .trending-now-section .section-time.timeago {
+.card-snippet-body > .section-time.timeago,
+.card-list > li .section-time.timeago,
+.trending-now-section .section-time.timeago {
     display: block;
     margin-top: 5px !important;
 }
 
 @container story (max-width: 149px) {
-    html.ph-sasktoday-styling .widget-cards .card-title,
-    html.ph-sasktoday-styling .card-snippet-body .card-title,
-    html.ph-sasktoday-styling .card-list > li > a .card-title,
-    html.ph-sasktoday-styling .trending-now-section .section-title + div,
-    html.ph-sasktoday-styling .top-stories-widget .card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .card-title.title,
-    html.ph-sasktoday-styling .poll legend {
+    .widget-cards .card-title,
+    .card-snippet-body .card-title,
+    .card-list > li > a .card-title,
+    .trending-now-section .section-title + div,
+    .top-stories-widget .card-title.title,
+    .tariff-widget .card-title.title,
+    .poll legend {
         font-size: 14px;
     }
 
-    html.ph-sasktoday-styling .widget-cards .h2.card-title,
-    html.ph-sasktoday-styling .top-stories-widget .h2.card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .h2.card-title.title {
+    .widget-cards .h2.card-title,
+    .top-stories-widget .h2.card-title.title,
+    .tariff-widget .h2.card-title.title {
         font-size: 19px;
     }
 }
 
 @container story (min-width: 150px) {
-    html.ph-sasktoday-styling .widget-cards .card-title,
-    html.ph-sasktoday-styling .card-snippet-body .card-title,
-    html.ph-sasktoday-styling .card-list > li > a .card-title,
-    html.ph-sasktoday-styling .trending-now-section .section-title + div,
-    html.ph-sasktoday-styling .top-stories-widget .card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .card-title.title,
-    html.ph-sasktoday-styling .poll legend {
+    .widget-cards .card-title,
+    .card-snippet-body .card-title,
+    .card-list > li > a .card-title,
+    .trending-now-section .section-title + div,
+    .top-stories-widget .card-title.title,
+    .tariff-widget .card-title.title,
+    .poll legend {
         font-size: 16.8px;
     }
 
-    html.ph-sasktoday-styling .widget-cards .h2.card-title,
-    html.ph-sasktoday-styling .top-stories-widget .h2.card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .h2.card-title.title {
+    .widget-cards .h2.card-title,
+    .top-stories-widget .h2.card-title.title,
+    .tariff-widget .h2.card-title.title {
         font-size: 21px;
     }
 }
 
 @container story (min-width: 331px) {
-    html.ph-sasktoday-styling .widget-cards .card-title,
-    html.ph-sasktoday-styling .card-snippet-body .card-title,
-    html.ph-sasktoday-styling .card-list > li > a .card-title,
-    html.ph-sasktoday-styling .trending-now-section .section-title + div,
-    html.ph-sasktoday-styling .top-stories-widget .card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .card-title.title,
-    html.ph-sasktoday-styling .poll legend {
+    .widget-cards .card-title,
+    .card-snippet-body .card-title,
+    .card-list > li > a .card-title,
+    .trending-now-section .section-title + div,
+    .top-stories-widget .card-title.title,
+    .tariff-widget .card-title.title,
+    .poll legend {
         font-size: 19px;
     }
 
-    html.ph-sasktoday-styling .widget-cards .h2.card-title,
-    html.ph-sasktoday-styling .top-stories-widget .h2.card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .h2.card-title.title {
+    .widget-cards .h2.card-title,
+    .top-stories-widget .h2.card-title.title,
+    .tariff-widget .h2.card-title.title {
         font-size: 25.2px;
     }
 }
 
 @container story (min-width: 540px) {
-    html.ph-sasktoday-styling .widget-cards .card-title,
-    html.ph-sasktoday-styling .card-snippet-body .card-title,
-    html.ph-sasktoday-styling .card-list > li > a .card-title,
-    html.ph-sasktoday-styling .trending-now-section .section-title + div,
-    html.ph-sasktoday-styling .top-stories-widget .card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .card-title.title,
-    html.ph-sasktoday-styling .poll legend {
+    .widget-cards .card-title,
+    .card-snippet-body .card-title,
+    .card-list > li > a .card-title,
+    .trending-now-section .section-title + div,
+    .top-stories-widget .card-title.title,
+    .tariff-widget .card-title.title,
+    .poll legend {
         font-size: 21px;
     }
 
-    html.ph-sasktoday-styling .widget-cards .h2.card-title,
-    html.ph-sasktoday-styling .top-stories-widget .h2.card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .h2.card-title.title {
+    .widget-cards .h2.card-title,
+    .top-stories-widget .h2.card-title.title,
+    .tariff-widget .h2.card-title.title {
         font-size: 25.2px;
     }
 }
 
 @container story (min-width: 680px) {
-    html.ph-sasktoday-styling .widget-cards .card-title,
-    html.ph-sasktoday-styling .card-snippet-body .card-title,
-    html.ph-sasktoday-styling .card-list > li > a .card-title,
-    html.ph-sasktoday-styling .trending-now-section .section-title + div,
-    html.ph-sasktoday-styling .top-stories-widget .card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .card-title.title,
-    html.ph-sasktoday-styling .poll legend,
-    html.ph-sasktoday-styling .widget-cards .h2.card-title,
-    html.ph-sasktoday-styling .top-stories-widget .h2.card-title.title,
-    html.ph-sasktoday-styling .tariff-widget .h2.card-title.title {
+    .widget-cards .card-title,
+    .card-snippet-body .card-title,
+    .card-list > li > a .card-title,
+    .trending-now-section .section-title + div,
+    .top-stories-widget .card-title.title,
+    .tariff-widget .card-title.title,
+    .poll legend,
+    .widget-cards .h2.card-title,
+    .top-stories-widget .h2.card-title.title,
+    .tariff-widget .h2.card-title.title {
         font-size: 25.2px;
     }
 }
 
 @media (max-width: 679px) {
     @container story (max-width: 149px) {
-        html.ph-sasktoday-styling .widget-cards .h2.card-title,
-        html.ph-sasktoday-styling .top-stories-widget .h2.card-title.title,
-        html.ph-sasktoday-styling .tariff-widget .h2.card-title.title {
+        .widget-cards .h2.card-title,
+        .top-stories-widget .h2.card-title.title,
+        .tariff-widget .h2.card-title.title {
             font-size: 16.8px;
         }
     }
 
     @container story (min-width: 150px) {
-        html.ph-sasktoday-styling .widget-cards .h2.card-title,
-        html.ph-sasktoday-styling .top-stories-widget .h2.card-title.title,
-        html.ph-sasktoday-styling .tariff-widget .h2.card-title.title {
+        .widget-cards .h2.card-title,
+        .top-stories-widget .h2.card-title.title,
+        .tariff-widget .h2.card-title.title {
             font-size: 19px;
         }
     }
 
     @container story (min-width: 331px) {
-        html.ph-sasktoday-styling .widget-cards .h2.card-title,
-        html.ph-sasktoday-styling .top-stories-widget .h2.card-title.title,
-        html.ph-sasktoday-styling .tariff-widget .h2.card-title.title {
+        .widget-cards .h2.card-title,
+        .top-stories-widget .h2.card-title.title,
+        .tariff-widget .h2.card-title.title {
             font-size: 21px;
         }
     }
 
     @container story (min-width: 540px) {
-        html.ph-sasktoday-styling .widget-cards .h2.card-title,
-        html.ph-sasktoday-styling .top-stories-widget .h2.card-title.title,
-        html.ph-sasktoday-styling .tariff-widget .h2.card-title.title {
+        .widget-cards .h2.card-title,
+        .top-stories-widget .h2.card-title.title,
+        .tariff-widget .h2.card-title.title {
             font-size: 25.2px;
         }
     }
 }
 
 @media (min-width: 992px) {
-    html.ph-sasktoday-styling .widget-cards {
+    .widget-cards {
         position: relative;
     }
 
-    html.ph-sasktoday-styling .widget-cards .card {
+    .widget-cards .card {
         padding-bottom: var(--card-rule-gap);
         margin-bottom: var(--card-rule-gap);
     }
 
-    html.ph-sasktoday-styling .widget-cards .card:last-child {
+    .widget-cards .card:last-child {
         padding-bottom: 0;
     }
 
-    html.ph-sasktoday-styling .widget-cards .card:after {
+    .widget-cards .card:after {
         content: "";
         position: absolute;
         display: block;
@@ -2156,7 +2152,7 @@ html.ph-sasktoday-styling .trending-now-section .section-time.timeago {
         background-color: #e8e8e8;
     }
 
-    html.ph-sasktoday-styling .widget-cards .card:last-child:after {
+    .widget-cards .card:last-child:after {
         content: none;
     }
 
@@ -2164,13 +2160,13 @@ html.ph-sasktoday-styling .trending-now-section .section-time.timeago {
        draw a horizontal line under every card but the last. Keep the
        bottom margin: the following widget is often .mt-0, so this is the
        gap before that section. */
-    html.ph-sasktoday-styling .widget-cards .cards > .card,
-    html.ph-sasktoday-styling .widget-cards .cards > .card:last-child {
+    .widget-cards .cards > .card,
+    .widget-cards .cards > .card:last-child {
         padding-bottom: 0;
         margin-bottom: var(--card-rule-gap);
     }
 
-    html.ph-sasktoday-styling .widget-cards .cards > .card:after {
+    .widget-cards .cards > .card:after {
         content: "";
         position: absolute;
         display: block;
@@ -2183,31 +2179,31 @@ html.ph-sasktoday-styling .trending-now-section .section-time.timeago {
         background-color: #e8e8e8;
     }
 
-    html.ph-sasktoday-styling .widget-cards .cards > .card:last-child:after {
+    .widget-cards .cards > .card:last-child:after {
         content: none;
     }
 
-    html.ph-sasktoday-styling .widget-cards::after,
-    html.ph-sasktoday-styling .widget-area-col .section-cards .card:after {
+    .widget-cards::after,
+    .widget-area-col .section-cards .card:after {
         content: none;
     }
 
-    html.ph-sasktoday-styling .widget-area-row:has(> .col-md-6 ~ .col-md-6) {
+    .widget-area-row:has(> .col-md-6 ~ .col-md-6) {
         display: flex;
         align-items: stretch;
     }
 
-    html.ph-sasktoday-styling .widget-area-row:has(> .col-md-6 ~ .col-md-6)::before,
-    html.ph-sasktoday-styling .widget-area-row:has(> .col-md-6 ~ .col-md-6)::after {
+    .widget-area-row:has(> .col-md-6 ~ .col-md-6)::before,
+    .widget-area-row:has(> .col-md-6 ~ .col-md-6)::after {
         content: none;
         display: none;
     }
 
-    html.ph-sasktoday-styling .widget-area-row:has(> .col-md-6 ~ .col-md-6) > .col-md-6 {
+    .widget-area-row:has(> .col-md-6 ~ .col-md-6) > .col-md-6 {
         float: none;
     }
 
-    html.ph-sasktoday-styling .widget-area-row:has(> .col-md-6 ~ .col-md-6) > .col-md-6 ~ .col-md-6 {
+    .widget-area-row:has(> .col-md-6 ~ .col-md-6) > .col-md-6 ~ .col-md-6 {
         box-shadow: inset 1px 0 0 #e8e8e8;
     }
 }
