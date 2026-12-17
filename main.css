@@ -1580,7 +1580,9 @@ hr#details-shares {
  */
 
 /* Injected only: drop Village's 300px inject-slot cap, and frame the
-   in-article block with dotted top/bottom rules. Leave other injects alone. */
+   in-article block with dotted top/bottom rules. Leave other injects alone.
+   Bottom padding keeps the story row off the bottom border after the shared
+   .cards margin was zeroed for the homepage/column placements. */
 .tariff-widget.widget-injected,
 .top-stories-widget.widget-injected,
 .tariff-widget.widget-inject,
@@ -1589,6 +1591,7 @@ hr#details-shares {
     width: 100%;
     margin-top: 30px;
     margin-bottom: 30px;
+    padding-bottom: 20px;
     border-top: 1px dotted #000;
     border-bottom: 1px dotted #000;
 }
