@@ -1973,6 +1973,12 @@ html.ph-sasktoday-styling .poll legend {
     font-weight: 700;
 }
 
+/* Preview/deck text under story titles. Leave .mt-1 for font-size only. */
+html.ph-sasktoday-styling .card-snippet-body .card-text,
+html.ph-sasktoday-styling .card-list .card-text {
+    line-height: 1.6;
+}
+
 html.ph-sasktoday-styling .cards > .card > .card-footer,
 html.ph-sasktoday-styling .cards > .card > .card-footer.card-text,
 html.ph-sasktoday-styling .widget-cards .card > .card-footer,
