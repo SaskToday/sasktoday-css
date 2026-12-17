@@ -1973,9 +1973,11 @@ html.ph-sasktoday-styling .poll legend {
     font-weight: 700;
 }
 
-/* Preview/deck text under story titles. Leave .mt-1 for font-size only. */
+/* Preview/deck text under story titles. Leave .mt-1 for font-size only,
+   except the bare deck div Village puts in .widget-cards .card-body. */
 html.ph-sasktoday-styling .card-snippet-body .card-text,
-html.ph-sasktoday-styling .card-list .card-text {
+html.ph-sasktoday-styling .card-list .card-text,
+html.ph-sasktoday-styling .widget-cards .card-body > div.mt-1 {
     line-height: 1.6;
 }
 
