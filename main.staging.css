@@ -1,6 +1,5 @@
-/* main.staging.css — ungated copy of main.css with feature-flag styles promoted.
- * Do not point production at this file. Production remains main.css.
- * Staging URL after merge: https://sasktoday-css.pages.dev/main.staging.css
+/* main.staging.css — mirrors production main.css after flag promotion.
+ * Safe to keep pointing Stage at this URL; content matches main.css.
  */
 
 :root {
@@ -1888,9 +1887,8 @@ hr#details-shares {
 
 /* End Tariff and Top Stories widgets */
 
-/* Staging bake: former feature-flag rules are ungated below.
-   Production still uses main.css (flag-gated). Point Stage / a test
-   stylesheet at this file to preview before promoting into main.css. */
+/* Former feature-flag styles (promoted from the PostHog styling test).
+   --card-rule-gap is set on :root above. */
 
 /* Thumbs/.section-cards already end with a "More …" footer. Drop the
    shared card-rule-gap under .card. When the next widget is .mt-0, that
