@@ -1905,7 +1905,7 @@ html.ph-sasktoday-styling .card .poll {
 }
 
 /* Section headings (h2.title, "Featured"). The floor is 13px, including on
-   desktop. Below 992px a wider section steps to 15px at 540px and 17px at 680px. */
+   desktop. Below 992px a wider section steps to 15px at 540px (cap). */
 html.ph-sasktoday-styling .widget:has(> h2.title),
 html.ph-sasktoday-styling .widget:has(> .title),
 html.ph-sasktoday-styling .widget-area-col:has(> h2.title),
@@ -1938,18 +1938,6 @@ html.ph-sasktoday-styling .top-stories-widget > .title {
         html.ph-sasktoday-styling .tariff-widget > .title,
         html.ph-sasktoday-styling .top-stories-widget > .title {
             font-size: 15px;
-        }
-    }
-
-    @container section (min-width: 680px) {
-        html.ph-sasktoday-styling .widget > h2.title,
-        html.ph-sasktoday-styling .widget-area-col > h2.title,
-        html.ph-sasktoday-styling .details-related > h2.title,
-        html.ph-sasktoday-styling #details-widgets > h2.title,
-        html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
-        html.ph-sasktoday-styling .tariff-widget > .title,
-        html.ph-sasktoday-styling .top-stories-widget > .title {
-            font-size: 17px;
         }
     }
 }
