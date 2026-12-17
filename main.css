@@ -1896,9 +1896,8 @@ html.ph-sasktoday-styling .tariff-widget .card-body {
     container-name: story;
 }
 
-/* Section headings (h2.title, "Featured"). Below desktop (992px) the size
-   follows the section width: 11, 12, 13, 15, 17px. On desktop they stay at
-   11px, the smallest step. */
+/* Section headings (h2.title, "Featured"). The floor is 13px, including on
+   desktop. Below 992px a wider section steps to 15px at 540px and 17px at 680px. */
 html.ph-sasktoday-styling .widget:has(> h2.title),
 html.ph-sasktoday-styling .widget:has(> .title),
 html.ph-sasktoday-styling .widget-area-col:has(> h2.title),
@@ -1922,42 +1921,6 @@ html.ph-sasktoday-styling .top-stories-widget > .title {
 }
 
 @media (max-width: 991px) {
-    @container section (max-width: 149px) {
-        html.ph-sasktoday-styling .widget > h2.title,
-        html.ph-sasktoday-styling .widget-area-col > h2.title,
-        html.ph-sasktoday-styling .details-related > h2.title,
-        html.ph-sasktoday-styling #details-widgets > h2.title,
-        html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
-        html.ph-sasktoday-styling .tariff-widget > .title,
-        html.ph-sasktoday-styling .top-stories-widget > .title {
-            font-size: 11px;
-        }
-    }
-
-    @container section (min-width: 150px) {
-        html.ph-sasktoday-styling .widget > h2.title,
-        html.ph-sasktoday-styling .widget-area-col > h2.title,
-        html.ph-sasktoday-styling .details-related > h2.title,
-        html.ph-sasktoday-styling #details-widgets > h2.title,
-        html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
-        html.ph-sasktoday-styling .tariff-widget > .title,
-        html.ph-sasktoday-styling .top-stories-widget > .title {
-            font-size: 12px;
-        }
-    }
-
-    @container section (min-width: 331px) {
-        html.ph-sasktoday-styling .widget > h2.title,
-        html.ph-sasktoday-styling .widget-area-col > h2.title,
-        html.ph-sasktoday-styling .details-related > h2.title,
-        html.ph-sasktoday-styling #details-widgets > h2.title,
-        html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
-        html.ph-sasktoday-styling .tariff-widget > .title,
-        html.ph-sasktoday-styling .top-stories-widget > .title {
-            font-size: 13px;
-        }
-    }
-
     @container section (min-width: 540px) {
         html.ph-sasktoday-styling .widget > h2.title,
         html.ph-sasktoday-styling .widget-area-col > h2.title,
@@ -1991,7 +1954,7 @@ html.ph-sasktoday-styling .top-stories-widget > .title {
     html.ph-sasktoday-styling #details-widgets .share-mailing > h2.title,
     html.ph-sasktoday-styling .tariff-widget > .title,
     html.ph-sasktoday-styling .top-stories-widget > .title {
-        font-size: 11px;
+        font-size: 13px;
     }
 }
 
