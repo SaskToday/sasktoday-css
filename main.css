@@ -2076,11 +2076,13 @@ html.ph-sasktoday-styling .trending-now-section .section-time.timeago {
     }
 
     /* .cards-2 / .cards-3 sit side by side. The stacked rule above would
-       draw a horizontal line under every card but the last. */
+       draw a horizontal line under every card but the last. Keep the
+       bottom margin: the following widget is often .mt-0, so this is the
+       gap before that section. */
     html.ph-sasktoday-styling .widget-cards .cards > .card,
     html.ph-sasktoday-styling .widget-cards .cards > .card:last-child {
         padding-bottom: 0;
-        margin-bottom: 0;
+        margin-bottom: var(--card-rule-gap);
     }
 
     html.ph-sasktoday-styling .widget-cards .cards > .card:after {
