@@ -767,10 +767,17 @@ h1.body-title {
 }
 
 /* Category/section page titles + opt-in larger widget titles.
-   Add class st-title-lg on a widget in Village admin to enlarge its h2.title to 1.8em. */
+   Add class st-title-lg on a widget in Village admin to enlarge its
+   h2.title / .title to 1.8em and drop the shared title bottom padding. */
 h1.body-title,
-.widget.st-title-lg > h2.title {
+.widget.st-title-lg > h2.title,
+.widget.st-title-lg > .title {
     font-size: 1.8em !important;
+}
+
+.widget.st-title-lg > h2.title,
+.widget.st-title-lg > .title {
+    padding-bottom: 0 !important;
 }
 
 h3 {
