@@ -355,6 +355,8 @@
       '}',
       '#st-sponsored-rss .st-sponsored-pill {',
       '  display: inline-block;',
+      '  align-self: flex-start;',
+      '  width: max-content;',
       '  margin: 0 0 4px;',
       '  padding: 2px 8px;',
       '  border-radius: 999px;',
