@@ -1467,8 +1467,12 @@ hr#details-shares {
     margin: 0 auto
 }
 
+/* Manual widget columns use .widget-area-col.col-md-4 instead of <aside>.
+   Match the baked-in sidebar title treatment on those rails too. */
 .widget-area-col.col-md-4 .card-list>li .card-title {
-    font-weight: 400 !important
+    font-weight: 400 !important;
+    font-size: 14px !important;
+    letter-spacing: inherit
 }
 
 .title+.section-items .card-list {
