@@ -1898,6 +1898,17 @@ hr#details-shares {
 
 /* End Tariff and Top Stories widgets */
 
+/* Sponsored RSS injects into a wysiwyg placeholder that the CMS keeps
+   with &nbsp; when nothing has been injected yet. That shell still
+   counts as a .widget, so Village’s .widget+.widget 30px gap remains.
+   Hide it for visitors until #st-sponsored-rss is present. The next
+   widget still matches .widget+.widget, so the normal gap stays.
+   Leave the widget visible in the editor (.vma-widget-bts) so Move,
+   Edit, and Delete remain available. */
+.widget.widget-wysiwyg:has(.sponsored-inject):not(:has(#st-sponsored-rss)):not(:has(.vma-widget-bts)) {
+    display: none !important;
+}
+
 /* Former feature-flag styles (promoted from the PostHog styling test).
    --card-rule-gap is set on :root above. */
 
