@@ -2233,11 +2233,9 @@ hr#details-shares {
 /* Side-by-side col-md-6 rows are their own widgets, so the next row does
    not match .widget + .widget. Put the 30px gap on the row, below the
    columns. A margin on the widgets sits inside the stretched columns and
-   pulls the column divider down through the gap. Desktop only: below
-   992px the columns stack, and the card is followed by the rest of the
-   same story list, which already has its own rule spacing. */
-@media (min-width: 992px) {
-    .widget-area-row:has(> .col-md-6 ~ .col-md-6) {
-        margin-bottom: 30px;
-    }
+   pulls the column divider down through the gap. Below 992px the columns
+   stack, and the same row margin separates the section from the next one
+   without opening a gap between the stacked card and the stories under it. */
+.widget-area-row:has(> .col-md-6 ~ .col-md-6) {
+    margin-bottom: 30px;
 }
