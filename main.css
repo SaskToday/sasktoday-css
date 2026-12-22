@@ -2233,9 +2233,26 @@ hr#details-shares {
 /* Side-by-side col-md-6 rows are their own widgets, so the next row does
    not match .widget + .widget. Put the 30px gap on the row, below the
    columns. A margin on the widgets sits inside the stretched columns and
-   pulls the column divider down through the gap. Below 992px the columns
-   stack, and the same row margin separates the section from the next one
-   without opening a gap between the stacked card and the stories under it. */
+   pulls the column divider down through the gap. */
 .widget-area-row:has(> .col-md-6 ~ .col-md-6) {
     margin-bottom: 30px;
+}
+
+/* Below 992px this layout hides the rail and repeats those stories in the
+   next row. A margin on the paired row then sits between the lead card and
+   that list. Drop it, and put the section gap on the first widget after
+   the repeated list. An empty ad before that widget zeroes .widget+.widget,
+   so restore the gap there too. */
+@media (max-width: 991px) {
+    .widget-area-row:has(> .col-md-6 ~ .col-md-6 > .widget.hidden-xxs.hidden-xs.hidden-sm):has(+ .widget-area-row .widget-thumbs) {
+        margin-bottom: 0;
+    }
+
+    .widget-area-row:has(> .col-md-6 ~ .col-md-6 > .widget.hidden-xxs.hidden-xs.hidden-sm) + .widget-area-row + .widget-area-row > .widget-area-col > .widget:first-child:has(*) {
+        margin-top: 30px;
+    }
+
+    .widget-area-row:has(> .col-md-6 ~ .col-md-6 > .widget.hidden-xxs.hidden-xs.hidden-sm) + .widget-area-row + .widget-area-row > .widget-area-col > .widget:not(:has(*)) + .widget {
+        margin-top: 30px !important;
+    }
 }
