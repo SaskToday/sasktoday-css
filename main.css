@@ -2230,17 +2230,14 @@ hr#details-shares {
     }
 }
 
-/* .widget + .widget only spaces widgets that share a column. A widget that
-   starts the next row is not a sibling, so it gets no 30px top margin and
-   the sections sit flush. Put that gap under the last widget in each column.
-   Skip mb-0 headings, which are meant to sit tight on the row below, and
-   skip empty shells such as an unloaded DFP slot. */
-.widget-area-col > .widget:last-child:not(.mb-0):has(*) {
-    margin-bottom: 30px;
-}
-
-/* The last widget-cards card already carries --card-rule-gap. Drop it when
-   the widget itself now owns the 30px gap under the column. */
-.widget-area-col > .widget.widget-cards:last-child .card:last-child {
-    margin-bottom: 0;
+/* Side-by-side col-md-6 rows are their own widgets, so the next row does
+   not match .widget + .widget. Put the 30px gap on the row, below the
+   columns. A margin on the widgets sits inside the stretched columns and
+   pulls the column divider down through the gap. Desktop only: below
+   992px the columns stack, and the card is followed by the rest of the
+   same story list, which already has its own rule spacing. */
+@media (min-width: 992px) {
+    .widget-area-row:has(> .col-md-6 ~ .col-md-6) {
+        margin-bottom: 30px;
+    }
 }
