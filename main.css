@@ -2229,3 +2229,18 @@ hr#details-shares {
         box-shadow: inset 1px 0 0 #e8e8e8;
     }
 }
+
+/* .widget + .widget only spaces widgets that share a column. A widget that
+   starts the next row is not a sibling, so it gets no 30px top margin and
+   the sections sit flush. Put that gap under the last widget in each column.
+   Skip mb-0 headings, which are meant to sit tight on the row below, and
+   skip empty shells such as an unloaded DFP slot. */
+.widget-area-col > .widget:last-child:not(.mb-0):has(*) {
+    margin-bottom: 30px;
+}
+
+/* The last widget-cards card already carries --card-rule-gap. Drop it when
+   the widget itself now owns the 30px gap under the column. */
+.widget-area-col > .widget.widget-cards:last-child .card:last-child {
+    margin-bottom: 0;
+}
